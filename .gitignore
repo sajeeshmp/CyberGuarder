@@ -1,0 +1,46 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Machine learning artifacts
+models/*.joblib
+models/*.pkl
+
+# IDE
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+
+# CyberGuarder private and generated files
+sample_data/
+core/openphish_feed.txt
+*.bak
+*.zip
+*.log
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+*.joblib
+*.pkl
