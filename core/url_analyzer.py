@@ -230,6 +230,18 @@ def analyze_url(url):
                 "description": description
             })
 
+
+    # Unencrypted HTTP connection warning.
+    if parsed.scheme == "http":
+        add_indicator(
+            "Unencrypted HTTP connection",
+            "Low",
+            "This URL uses HTTP rather than HTTPS. "
+            "Avoid entering sensitive information on an "
+            "unencrypted connection. "
+            "HTTP alone does not prove phishing."
+        )
+
     # 1. IP address instead of a domain name.
     try:
         ipaddress.ip_address(hostname)

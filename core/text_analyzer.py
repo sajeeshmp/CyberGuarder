@@ -104,6 +104,22 @@ DETECTION_RULES = [
 ]
 
 
+
+# Narrow recognition of complete safety-advice sentences.
+SAFETY_ADVICE_PATTERN = re.compile(
+    r"(?:^|(?<=[.!?])|(?<=\n))[ \t]*"
+    r"(?:never|do not|don't)[ \t]+"
+    r"(?:share|disclose|reveal|provide)[ \t]+"
+    r"(?:your[ \t]+)?"
+    r"(?:otp|password|pin|card details|account credentials)"
+    r"(?:[ \t]+(?:and|or)[ \t]+(?:your[ \t]+)?"
+    r"(?:otp|password|pin|card details|account credentials))*"
+    r"[ \t]+(?:with|to)[ \t]+anyone[ \t]*"
+    r"(?:[.!?](?=\s|$)|(?=$))",
+    re.IGNORECASE
+)
+
+
 def analyze_message(message):
     """
     Analyse a message and return detected security indicators.
@@ -123,6 +139,11 @@ def analyze_message(message):
             "summary": "No message was provided.",
         }
 
+    safety_spans = [
+        match.span()
+        for match in SAFETY_ADVICE_PATTERN.finditer(message)
+    ]
+
     indicators = []
     checked_matches = set()
 
@@ -135,6 +156,16 @@ def analyze_message(message):
             )
 
             for match in matches:
+                if (
+                    rule['name'] == 'Sensitive information request'
+                    and any(
+                        start <= match.start()
+                        and match.end() <= end
+                        for start, end in safety_spans
+                    )
+                ):
+                    continue
+
                 matched_text = match.group(0).strip()
                 unique_key = (
                     rule["name"],

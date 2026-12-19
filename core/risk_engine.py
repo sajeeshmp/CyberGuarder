@@ -58,6 +58,31 @@ def calculate_risk(message_result, url_results):
                 "description": item["description"],
             })
 
+
+    # Combined social engineering indicators.
+    message_indicators = {
+        item["name"]
+        for item in indicators
+        if item["source"] == "Message"
+    }
+
+    if {
+        "Urgency and pressure",
+        "Sensitive information request"
+    }.issubset(message_indicators):
+
+        indicators.append({
+            "source": "Message",
+            "name": "Combined social-engineering warning",
+            "severity": "High",
+            "evidence": "Urgency combined with a sensitive information request",
+            "description": (
+                "The message combines pressure to act with a "
+                "request for confidential information. "
+                "Independent verification is strongly recommended."
+            )
+        })
+
     # Calculate score.
     raw_score = sum(
         SEVERITY_POINTS.get(item["severity"], 0)

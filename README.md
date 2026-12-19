@@ -242,3 +242,36 @@ explainable detection and digital threat awareness.
 
 CyberGuarder is an educational security assessment tool,
 not a replacement for professional cybersecurity services.
+## Detection Reliability Improvements
+
+CyberGuarder includes several explainable detection safeguards:
+
+- Context-aware handling of specific security awareness messages.
+- Low-severity warnings for unencrypted HTTP connections.
+- Increased risk scoring when urgency and sensitive information
+  requests occur together.
+- Experimental ML classification restricted to emails
+  containing more than 30 words.
+
+### Model Evaluation
+
+| Evaluation | Original Model | Candidate Model |
+|---|---:|---:|
+| Held-out dataset accuracy | 97.94% | 98.06% |
+| Short dataset email accuracy | 94.55% | 95.72% |
+| Synthetic diagnostic accuracy | 65.00% | 65.00% |
+| Synthetic false positive rate | 70.00% | 70.00% |
+
+The original trained model remains active.
+
+The candidate model showed modest improvements on the original
+dataset but did not improve the small synthetic benchmark.
+
+ML classification is withheld for short emails as a conservative
+prototype safeguard. Rule-based and URL detection remain active.
+
+The risk score is a heuristic assessment, not a calibrated
+probability of phishing.
+
+Further representative training data and independent evaluation
+are needed before production use.

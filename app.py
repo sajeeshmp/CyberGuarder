@@ -414,7 +414,19 @@ elif selected_page == "Message Analyzer":
 
                 ml_result = None
 
-                if message_type == "Email":
+                if message_type == "Email" and len(message.split()) <= 30:
+
+                    st.warning(
+                        "ML classification withheld: this email is too "
+                        "short for our current model to assess reliably."
+                    )
+
+                    st.info(
+                        "Rule-based and URL analysis remain active. "
+                        "An absence of warnings does not guarantee safety."
+                    )
+
+                elif message_type == "Email":
 
                     try:
 
@@ -976,16 +988,208 @@ elif selected_page == "About":
         unsafe_allow_html=True
     )
 
-    st.markdown("### Project Technology")
 
-    st.write(
-        "- Python – Core application and detection logic\n"
-        "- Streamlit – Web interface\n"
-        "- Scikit-learn – Machine learning\n"
-        "- SQLite – Scan history database\n"
-        "- Plotly – Security analytics\n"
-        "- GitHub – Version control"
+    st.markdown("## Cybersecurity and Cybercrime")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        with st.container(border=True):
+            st.markdown("### What is Cybersecurity?")
+
+            st.write(
+                "Cybersecurity protects computers, smartphones, "
+                "networks and digital information against unauthorized "
+                "access, damage and theft."
+            )
+
+    with col2:
+        with st.container(border=True):
+            st.markdown("### What is Cybercrime?")
+
+            st.write(
+                "Cybercrime refers to unlawful activities involving "
+                "computers, digital devices or the internet. "
+                "It includes online fraud, identity theft and "
+                "unauthorized access to digital accounts."
+            )
+
+    st.markdown("## Common Cyber Threats")
+
+    threats = [
+        (
+            "Phishing",
+            "Deceptive messages and websites designed to steal "
+            "personal information."
+        ),
+        (
+            "Digital Payment Fraud",
+            "Fraudulent requests intended to trick people into "
+            "authorizing payments."
+        ),
+        (
+            "Identity Theft",
+            "Misuse of another person's personal information "
+            "without permission."
+        ),
+        (
+            "Ransomware",
+            "Malicious software that restricts access to files "
+            "or systems and demands payment."
+        ),
+        (
+            "Online Impersonation",
+            "Fraudsters pretending to represent trusted "
+            "organizations, officials or acquaintances."
+        ),
+        (
+            "Cyberbullying",
+            "Harassment, intimidation or harmful behaviour "
+            "through digital platforms."
+        )
+    ]
+
+    for index in range(0, len(threats), 2):
+
+        columns = st.columns(2)
+
+        for column, threat in zip(
+            columns, threats[index:index + 2]
+        ):
+            with column:
+                with st.container(border=True):
+                    st.markdown(f"#### {threat[0]}")
+                    st.write(threat[1])
+
+    st.markdown("## Protect Yourself Online")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        with st.container(border=True):
+            st.markdown("### Safe Practices")
+
+            st.markdown(
+                "- Use strong, unique passwords.\\n"
+                "- Enable multi-factor authentication.\\n"
+                "- Keep your devices and apps updated.\\n"
+                "- Verify unexpected messages independently.\\n"
+                "- Maintain backups of important files."
+            )
+
+    with col2:
+        with st.container(border=True):
+            st.markdown("### What to Avoid")
+
+            st.markdown(
+                "- Sharing passwords, PINs or OTPs.\\n"
+                "- Opening unexpected links or attachments.\\n"
+                "- Installing apps from unknown sources.\\n"
+                "- Trusting unrealistic rewards or offers.\\n"
+                "- Acting under pressure without verification."
+            )
+
+    st.markdown("## Government Cyber Awareness Videos")
+
+    st.caption(
+        "Educational resources published by official "
+        "Indian government cybersecurity initiatives."
     )
+
+    videos = [
+        (
+            "Stop, Think, Take Action",
+            "Amitabh Bachchan | CyberDost I4C",
+            "https://www.youtube.com/watch?v=XozFbjJD-Z8"
+        ),
+        (
+            "Understanding Cyber Fraud",
+            "DD Cyber Alert | CyberDost I4C",
+            "https://www.youtube.com/watch?v=AqCucPCkOa8"
+        ),
+        (
+            "UPI and Digital Payment Safety",
+            "CyberDost I4C",
+            "https://www.youtube.com/watch?v=5y60oHPmPE4"
+        ),
+        (
+            "Protecting Your Bank Account",
+            "CyberDost I4C",
+            "https://www.youtube.com/watch?v=kVJBPFoOAK0"
+        )
+    ]
+
+    for index in range(0, len(videos), 2):
+
+        columns = st.columns(2)
+
+        for column, video in zip(
+            columns, videos[index:index + 2]
+        ):
+            with column:
+                with st.container(border=True):
+                    st.markdown(f"#### {video[0]}")
+                    st.caption(video[1])
+
+                    st.link_button(
+                        "Watch Awareness Video",
+                        video[2],
+                        use_container_width=True
+                    )
+
+    st.markdown("### More Official Resources")
+
+    st.link_button(
+        "National Cybercrime Awareness Video Gallery",
+        "https://cybercrime.gov.in/Webform/video-category.aspx",
+        use_container_width=True
+    )
+
+    st.link_button(
+        "CERT-In Cybersecurity Awareness Booklets",
+        "https://www.cert-in.org.in/AwarenessBooklets.jsp",
+        use_container_width=True
+    )
+
+    st.link_button(
+        "CERT-In Digital Payment Awareness",
+        "https://www.cert-in.org.in/s2cMainServlet?pageid=digitalpayment",
+        use_container_width=True
+    )
+
+    st.divider()
+
+    st.markdown("## Report Cybercrime in India")
+
+    with st.container(border=True):
+
+        st.error("Financial Cyber Fraud Helpline: 1930")
+
+        st.write(
+            "If you experience financial cyber fraud, "
+            "contact your bank immediately and call 1930. "
+            "Preserve relevant messages, screenshots and "
+            "transaction references for reporting."
+        )
+
+        st.link_button(
+            "Report Cybercrime - Official Government Portal",
+            "https://cybercrime.gov.in",
+            use_container_width=True
+        )
+
+        st.caption(
+            "National Cyber Crime Reporting Portal, "
+            "Ministry of Home Affairs, Government of India."
+        )
+
+    st.info(
+        "CyberGuarder is an educational cybersecurity project. "
+        "It is not affiliated with the Government of India and "
+        "does not replace official cybercrime reporting services."
+    )
+
+    st.divider()
 
     st.caption("CyberGuarder | Academic Cybersecurity Project")
 
