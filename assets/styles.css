@@ -1071,3 +1071,174 @@ div[data-testid="stForm"] {
 
     padding: 24px;
 }
+/* ==========================================
+   CYBERGUARDER RESPONSIVE WEB APPLICATION
+   ========================================== */
+
+/* Tablet and mobile navigation */
+@media (max-width: 1024px) {
+
+    .st-key-top_navigation {
+        padding: 12px;
+        margin-bottom: 18px;
+    }
+
+    .st-key-top_navigation
+    [data-testid="stHorizontalBlock"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .st-key-top_navigation
+    [data-testid="stColumn"] {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .st-key-top_navigation
+    [data-testid="stColumn"]:first-child,
+    .st-key-top_navigation
+    [data-testid="stColumn"]:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .single-nav-brand {
+        text-align: center;
+        font-size: 23px;
+        padding: 8px 0;
+    }
+
+    .st-key-top_navigation button {
+        width: 100%;
+        min-height: 44px;
+        font-size: 13px;
+        white-space: normal;
+    }
+}
+
+/* Mobile interface */
+@media (max-width: 768px) {
+
+    .block-container {
+        padding: 3.5rem 0.85rem 2rem;
+        max-width: 100%;
+    }
+
+    div[data-testid="stHorizontalBlock"] {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    div[data-testid="stColumn"] {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    /* Two-column statistics grid */
+    div[data-testid="stHorizontalBlock"]:has(
+        > [data-testid="stColumn"] .st-key-total_card
+    ) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+        min-height: 125px;
+    }
+
+    .stat-card h2 {
+        font-size: 26px;
+    }
+
+    .stat-top {
+        font-size: 10px;
+    }
+
+    .page-header {
+        margin-bottom: 18px;
+        gap: 8px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+        overflow-wrap: anywhere;
+    }
+
+    .welcome-card {
+        padding: 22px;
+        min-height: auto;
+        border-radius: 18px;
+    }
+
+    .welcome-card h2 {
+        font-size: 24px;
+    }
+
+    .welcome-card p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .welcome-shield {
+        display: none;
+    }
+
+    div[data-testid="stForm"] {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    div[data-testid="stMetric"] {
+        padding: 14px;
+    }
+
+    div[data-testid="stMetricValue"] {
+        font-size: 22px;
+    }
+
+    .stTextInput input,
+    .stTextArea textarea {
+        font-size: 16px;
+    }
+
+    .stButton > button,
+    .stFormSubmitButton > button,
+    .stDownloadButton > button {
+        min-height: 44px;
+    }
+
+    div[data-testid="stPlotlyChart"],
+    div[data-testid="stDataFrame"] {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .stApp {
+        background-attachment: scroll;
+    }
+}
+
+/* Extra-small phones */
+@media (max-width: 360px) {
+
+    .block-container {
+        padding-left: 0.65rem;
+        padding-right: 0.65rem;
+    }
+
+    .stat-card {
+        padding: 10px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .welcome-card h2 {
+        font-size: 21px;
+    }
+}
