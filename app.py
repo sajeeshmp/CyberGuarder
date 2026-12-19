@@ -203,7 +203,7 @@ if selected_page == "Dashboard":
                         "Risk Score": scan["risk_score"],
                         "Risk Level": scan["risk_level"],
                         "Time (UTC)": scan["created_at"],
-                        "ML Result": scan["ml_prediction"] or "?"
+                        "ML Result": scan["ml_prediction"] or "Not Evaluated"
                     }
                     for scan in history[:5]
                 ]
