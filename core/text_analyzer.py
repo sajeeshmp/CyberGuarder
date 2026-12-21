@@ -19,6 +19,8 @@ DETECTION_RULES = [
             r"\bact immediately\b",
             r"\bact now\b",
             r"\burgent action required\b",
+            r"\bimmediate action (?:is )?required\b",
+            r"\burgent\b[^\n]{0,80}\bimmediately\b",
             r"\bwithin \d+ hours?\b",
             r"\bwithin \d+ minutes?\b",
             r"\baccount.{0,25}(?:suspend|block|deactivat)",
@@ -33,6 +35,7 @@ DETECTION_RULES = [
         "description": "The message may be requesting confidential information.",
         "patterns": [
             r"\bshare your otp\b",
+            r"\bsend your otp\b",
             r"\benter your otp\b",
             r"\bprovide your otp\b",
             r"\bshare your password\b",
@@ -109,7 +112,7 @@ DETECTION_RULES = [
 SAFETY_ADVICE_PATTERN = re.compile(
     r"(?:^|(?<=[.!?])|(?<=\n))[ \t]*"
     r"(?:never|do not|don't)[ \t]+"
-    r"(?:share|disclose|reveal|provide)[ \t]+"
+    r"(?:share|disclose|reveal|provide|send)[ \t]+"
     r"(?:your[ \t]+)?"
     r"(?:otp|password|pin|card details|account credentials)"
     r"(?:[ \t]+(?:and|or)[ \t]+(?:your[ \t]+)?"
